@@ -157,4 +157,4 @@ def get_savings():
 if __name__ == '__main__':
     port = int(os.getenv('DASHBOARD_PORT', 5000))
     print(f"🌐 Dashboard starting on http://localhost:{port}")
-    app.run(debug=True, host='0.0.0.0', port=port)
+    app.run(debug=os.getenv('FLASK_DEBUG') == '1', host=os.getenv('HOST', '127.0.0.1'), port=port)
